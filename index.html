@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Mimi Universe | Jael's 24th</title>
+  <meta name="description" content="An immersive dark luxury and whimsical digital showcase celebrating Jael (Mimi) — Future Doctor, Fashion Soul, and Dreamer.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* --- CSS DESIGN SYSTEM & TOKENS --- */
+    :root {
+      --black: #fcf9f2; /* soft warm ivory base */
+      --deep-red: #F9B2D7; /* soft pink */
+      --crimson: #CFECF3; /* baby blue */
+      --ivory: #2e1a3c; /* deep plum charcoal text */
+      --gold: #c9af92; /* elegant rose gold border */
+      --gold-light: #ba4772; /* accent rose/magenta */
+      --white: #FFFFFF;
+      --gray-dark: rgba(255, 255, 255, 0.65); /* white glass container */
+      --gray-mid: rgba(255, 255, 255, 0.45); /* lighter glass */
+      --gray-light: #5e4770; /* secondary text */
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-cursive: 'Great Vibes', cursive;
+      --transition-smooth: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      cursor: none; /* Custom cursor override */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--black);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: linear-gradient(135deg, #cfecf3 0%, #daf9de 33%, #f9b2d7 66%, #f6ffdc 100%);
+      background-size: 400% 400%;
+      animation: gradientBG 25s ease infinite;
+      background-attachment: fixed;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Subtle background noise texture */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.015;
+      pointer-events: none;
+      z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle luxury floral pattern overlay */
+    body::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232e1a3c' stroke-width='0.75'%3E%3Ccircle cx='30' cy='30' r='4' fill='%23FFE596'/%3E%3Cpath d='M30,22 C28,15 32,15 30,22 Z M30,38 C28,45 32,45 30,38 Z M22,30 C15,28 15,32 22,30 Z M38,30 C45,28 45,32 38,30 Z M24,24 C18,18 22,14 24,24 Z M36,36 C42,42 38,46 36,36 Z M24,36 C18,42 14,38 24,36 Z M36,24 C42,18 46,22 36,24 Z'/%3E%3C/g%3E%3Cg fill='none' stroke='%232e1a3c' stroke-width='0.5'%3E%3Ccircle cx='80' cy='80' r='1.5'/%3E%3Cline x1='80' y1='80' x2='80' y2='65'/%3E%3Cline x1='80' y1='80' x2='91' y2='70'/%3E%3Cline x1='80' y1='80' x2='93' y2='80'/%3E%3Cline x1='80' y1='80' x2='87' y2='91'/%3E%3Cline x1='80' y1='80' x2='75' y2='93'/%3E%3Cline x1='80' y1='80' x2='68' y2='87'/%3E%3Cline x1='80' y1='80' x2='65' y2='80'/%3E%3Cline x1='80' y1='80' x2='70' y2='69'/%3E%3Cpath d='M80,65 L78,63 M80,65 L82,63 M91,70 L93,68 M91,70 L92,72 M93,80 L95,78 M93,80 L95,82 M87,91 L89,93 M87,91 L85,93 M75,93 L73,95 M75,93 L77,95 M68,87 L66,89 M68,87 L66,85 M65,80 L63,78 M65,80 L63,82 M70,69 L68,67 M70,69 L71,67'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Custom Selection Colors */
+    ::selection {
+      background-color: var(--deep-red);
+      color: var(--ivory);
+    }
+
+    /* --- TYPOGRAPHY & UTILITIES --- */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .cursive {
+      font-family: var(--font-cursive);
+      color: var(--gold-light);
+      font-weight: normal;
+      text-shadow: 0 2px 10px rgba(186, 71, 114, 0.15);
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-label::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 30px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .gold-divider {
+      width: 100%;
+      max-width: 150px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+      position: relative;
+    }
+
+    .gold-divider::after {
+      content: "❀";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(46, 26, 60, 0.1);
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* --- CUSTOM DUAL CURSOR --- */
+    #cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--gold-light);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+
+    #cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--ivory);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), height 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s, background-color 0.3s;
+    }
+
+    /* Cursor interactive states */
+    .cursor-hover #cursor-dot {
+      width: 12px;
+      height: 12px;
+      background-color: var(--gold-light);
+    }
+
+    .cursor-hover #cursor-ring {
+      width: 50px;
+      height: 50px;
+      border-color: var(--gold-light);
+      background-color: rgba(249, 178, 215, 0.08);
+    }
+
+    /* --- LOADING SCREEN --- */
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #fcf9f2;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+
+    #loading-content {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInLoad 1.5s forwards 0.2s;
+    }
+
+    @keyframes fadeInLoad {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loading-name {
+      font-size: 5rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 2px 8px rgba(186, 71, 114, 0.15));
+    }
+
+    .loading-rose {
+      width: 40px;
+      height: 40px;
+      fill: var(--gold-light);
+      animation: loadPulse 2s infinite ease-in-out;
+    }
+
+    @keyframes loadPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 2px var(--gold-light));
+      }
+      50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 8px var(--gold-light));
+      }
+    }
+
+    /* Curtain overlay for split-wipe transition */
+    #curtain {
+      position: fixed;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--deep-red);
+      z-index: 99998;
+      transition: transform 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+    }
+
+    /* Class to trigger curtain wipe */
+    .wipe-transition #loading-screen {
+      transform: translateY(-100%);
+    }
+
+    .wipe-transition #curtain {
+      transform: translateY(-200%);
+    }
+
+    /* --- MINIMAL HEADER / NAVIGATION --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.4s ease;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    header.nav-hidden {
+      transform: translateY(-100%);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ivory);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(46, 26, 60, 0.15);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      transition: var(--transition-fast);
+    }
+
+    .logo:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      box-shadow: 0 4px 12px rgba(186, 71, 114, 0.15);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--ivory);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: var(--transition-fast);
+      position: relative;
+      padding: 0.3rem 0;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold-light);
+      transition: var(--transition-fast);
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      opacity: 1;
+      color: var(--gold-light);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile hamburger menu (hidden on desktop) */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--ivory);
+      font-size: 1.5rem;
+    }
+
+    /* --- SECTIONS GLOBAL --- */
+    section {
+      min-height: 100vh;
+      width: 100%;
+      padding: 6rem 10% 4rem 10%;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Smooth Entrance Scroll Animations */
+    .reveal-element {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+      filter: blur(4px);
+      transition: var(--transition-smooth);
+    }
+
+    .reveal-element.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+    .stagger-5 { transition-delay: 0.5s; }
+
+    /* --- SECTION 1: HERO --- */
+    #hero {
+      padding-top: 0;
+      padding-bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-color: transparent;
+    }
+
+    #particle-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+    }
+
+    .portrait-container {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 2rem auto;
+      position: relative;
+      border-radius: 50%;
+    }
+
+    /* Royal Seal Frame with gemstone */
+    .portrait-frame {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: spinSlow 20s linear infinite;
+      z-index: 10;
+    }
+
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      background: radial-gradient(circle at 35% 35%, var(--white) 0%, var(--gold-light) 75%, var(--ivory) 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--gold-light), 0 0 4px var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+    }
+
+    /* Parallax Flower Decoration */
+    .parallax-flower {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.18; /* subtle backdrop ornament */
+      z-index: 1;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .parallax-flower svg {
+      width: 100%;
+      height: 100%;
+      stroke: var(--ivory);
+      animation: spinSlow 60s linear infinite;
+    }
+    .parallax-flower:nth-child(even) svg {
+      animation-direction: reverse;
+      animation-duration: 90s;
+    }
+
+    .flower-left {
+      left: 1.5%;
+      width: 180px;
+      height: 180px;
+    }
+    .flower-right {
+      right: 1.5%;
+      width: 220px;
+      height: 220px;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%; /* Shunted upwards slightly to center face and body */
+      border: 3px solid var(--white);
+      background-color: var(--white);
+      box-shadow: 0 10px 30px rgba(46, 26, 60, 0.15);
+    }
+
+    .hero-est {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .hero-title {
+      font-size: 7rem;
+      line-height: 1;
+      color: var(--ivory);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-sub {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--gray-light);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+
+    .scroll-text {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.8;
+      animation: pulseText 2s infinite;
+    }
+
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold-light), transparent);
+      position: relative;
+      animation: pulseArrow 2s infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes pulseArrow {
+      0% {
+        height: 30px;
+        transform: translateY(0);
+      }
+      50% {
+        height: 50px;
+        transform: translateY(5px);
+      }
+      100% {
+        height: 30px;
+        transform: translateY(0);
+      }
+    }
+
+    /* --- SECTION 2: ABOUT --- */
+    #about {
+      background-color: transparent;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .about-text {
+      max-width: 700px;
+    }
+
+    .about-headline {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      line-height: 1.15;
+    }
+
+    .about-p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--ivory);
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-p em {
+      font-family: var(--font-display);
+      font-style: italic;
+      color: var(--ivory);
+    }
+
+    .pills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    .pill {
+      background-color: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(46, 26, 60, 0.15);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--ivory);
+      text-transform: uppercase;
+      transition: var(--transition-fast);
+    }
+
+    .pill:hover {
+      border-color: var(--gold-light);
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 15px rgba(186, 71, 114, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .about-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Art Deco SVG Frame around visual */
+    .art-deco-frame {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 3/4;
+      border: 2px solid var(--ivory);
+      position: relative;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(46,26,60,0.1);
+    }
+
+    .art-deco-frame::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      border: 1px solid rgba(46, 26, 60, 0.2);
+    }
+
+    .art-deco-corners {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .art-deco-corners::before,
+    .art-deco-corners::after,
+    .art-deco-frame::after {
+      /* Decorative corners */
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      border: 2px solid var(--gold);
+    }
+
+    /* Corner Positioning */
+    .art-deco-frame::after { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+    .art-deco-corners::before { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+    .art-deco-corners::after { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+    
+    .art-deco-bottom-right {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 25px;
+      height: 25px;
+      border: 2px solid var(--gold);
+      border-left: none;
+      border-top: none;
+    }
+
+    .frame-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .frame-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+      transition: var(--transition-smooth);
+    }
+
+    .art-deco-frame:hover .frame-image {
+      transform: scale(1.08);
+      opacity: 0.85;
+    }
+
+    .frame-quote {
+      position: absolute;
+      width: 85%;
+      font-size: 2.2rem;
+      line-height: 1.3;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    /* --- SECTION 3: MILESTONES --- */
+    #milestones {
+      background-color: transparent;
+    }
+
+    .milestone-container {
+      max-width: 1000px;
+      margin: 3rem auto 0 auto;
+      position: relative;
+      padding: 2rem 0;
+    }
+
+    /* Timeline spine */
+    .milestone-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--gold-light) 10%, var(--gold-light) 90%, transparent);
+      transform: translateX(-50%);
+    }
+
+    .milestone-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4rem;
+      position: relative;
+      width: 100%;
+    }
+
+    .milestone-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .milestone-node {
+      position: absolute;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      background-color: var(--black);
+      border: 2px solid var(--gold-light);
+      border-radius: 0%; /* Diamond shape */
+      transform: translate(-50%, -50%) rotate(45deg);
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(186, 71, 114, 0.25);
+      transition: var(--transition-fast);
+    }
+
+    .milestone-item:hover .milestone-node {
+      background-color: var(--gold-light);
+      border-color: var(--white);
+      box-shadow: 0 0 15px var(--gold-light);
+    }
+
+    .milestone-card {
+      width: 45%;
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(46, 26, 60, 0.12);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+      transition: var(--transition-smooth);
+      box-shadow: 0 10px 30px rgba(46, 26, 60, 0.06);
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-light);
+      box-shadow: inset 0 0 20px rgba(249, 178, 215, 0.15), 0 15px 35px rgba(46, 26, 60, 0.12);
+    }
+
+    .milestone-year {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .milestone-title {
+      font-size: 1.5rem;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .milestone-title svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--gold-light);
+    }
+
+    .milestone-desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ivory);
+      opacity: 0.85;
+    }
+
+    /* --- SECTION 4: FAVOURITES --- */
+    #favourites {
+      background-color: transparent;
+    }
+
+    .fav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      width: 100%;
+    }
+
+    .fav-card {
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(46, 26, 60, 0.12);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .fav-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--deep-red), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fav-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .fav-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-light);
+      box-shadow: 0 15px 35px rgba(46, 26, 60, 0.12), 0 0 20px rgba(249, 178, 215, 0.1);
+    }
+
+    .fav-icon {
+      width: 50px;
+      height: 50px;
+      stroke: var(--ivory);
+      stroke-width: 1.25;
+      color: var(--ivory);
+      transition: var(--transition-fast);
+    }
+
+    .fav-card:hover .fav-icon {
+      stroke: var(--gold-light);
+      transform: scale(1.1);
+    }
+
+    .fav-category {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: -0.5rem;
+    }
+
+    .fav-title {
+      font-size: 1.8rem;
+      color: var(--ivory);
+    }
+
+    .fav-content {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--ivory);
+      opacity: 0.85;
+    }
+
+    /* --- SECTION 5: GALLERY --- */
+    #gallery {
+      background-color: transparent;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-gap: 1.5rem;
+      margin-top: 3rem;
+      width: 100%;
+    }
+
+    .gallery-item {
+      grid-column: span 4;
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+      border: 1px solid rgba(46, 26, 60, 0.12);
+      padding: 8px; /* Frame space */
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: var(--transition-smooth);
+    }
+
+    /* Staggered layouts sizes */
+    .gallery-item.col-8 {
+      grid-column: span 8;
+      aspect-ratio: 2/1;
+    }
+
+    .gallery-item.col-6 {
+      grid-column: span 6;
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--gold-light);
+      box-shadow: 0 15px 35px rgba(46, 26, 60, 0.12);
+    }
+
+    .gallery-frame-inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(46, 26, 60, 0.08);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+      filter: grayscale(15%);
+    }
+
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.06);
+      filter: grayscale(0%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(46, 26, 60, 0.8) 0%, rgba(46, 26, 60, 0.15) 100%);
+      opacity: 0;
+      transition: var(--transition-fast);
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      flex-direction: column;
+      padding: 2rem;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .gallery-caption {
+      font-size: 2.2rem;
+      color: var(--white);
+      transform: translateY(15px);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item:hover .gallery-caption {
+      transform: translateY(0);
+    }
+
+    /* Lightbox Modal */
+    #lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(46, 26, 60, 0.95);
+      z-index: 100000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 3rem;
+      color: var(--white);
+      font-size: 2.5rem;
+      background: none;
+      border: none;
+      transition: var(--transition-fast);
+    }
+
+    .lightbox-close:hover {
+      color: var(--deep-red);
+      transform: scale(1.1);
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 80%;
+      border: 2px solid var(--gold-light);
+      padding: 0.5rem;
+      background-color: #fcf9f2;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 2rem;
+      color: var(--ivory);
+    }
+
+    /* --- SECTION 6: MESSAGES --- */
+    #messages {
+      background-color: transparent;
+    }
+
+    .messages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+      width: 100%;
+    }
+
+    /* Aged Parchment cards */
+    .message-card {
+      background-color: rgba(255, 255, 255, 0.7); /* glass parchment */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ivory);
+      border: 1px solid rgba(46, 26, 60, 0.12);
+      border-radius: 8px;
+      padding: 3rem 2.5rem 2.5rem 2.5rem;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(46, 26, 60, 0.05);
+      transition: var(--transition-smooth);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .message-card:hover {
+      transform: translateY(-8px) rotate(0.5deg);
+      border-color: var(--gold-light);
+      box-shadow: 0 18px 35px rgba(46, 26, 60, 0.12);
+    }
+
+    /* Parchment textures */
+    .message-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .message-quote {
+      font-size: 3.5rem;
+      line-height: 1;
+      color: rgba(186, 71, 114, 0.15);
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      font-family: var(--font-cursive);
+    }
+
+    .message-body {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .message-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--gold-light);
+      font-weight: 700;
+      text-transform: uppercase;
+      align-self: flex-end;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* Wax Seal Stamp */
+    .wax-seal {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 2rem;
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 35% 35%, var(--crimson) 0%, var(--deep-red) 80%);
+      border-radius: 50%;
+      box-shadow: 0 3px 6px rgba(46,26,60,0.15), inset 0 -2px 5px rgba(0,0,0,0.2), inset 0 2px 5px rgba(255,255,255,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-10deg);
+      border: 1px solid rgba(186, 71, 114,0.4);
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0.9;
+    }
+
+    .wax-seal-m {
+      font-family: var(--font-display);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-shadow: 0 -1px 1px rgba(0,0,0,0.15);
+    }
+
+    /* Staggered cards spacing */
+    .messages-grid .message-card:nth-child(even) {
+      transform: translateY(20px);
+    }
+
+    .messages-grid .message-card:nth-child(even):hover {
+      transform: translateY(12px) rotate(-0.5deg);
+    }
+
+    /* --- SECTION 7: DREAMS & HORIZON --- */
+    #horizon {
+      background-color: transparent;
+      min-height: 110vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 6rem;
+    }
+
+    .horizon-top {
+      margin-bottom: 3rem;
+    }
+
+    .horizon-list {
+      max-width: 800px;
+      margin: 0 auto;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .horizon-item {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--ivory);
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* List items animation on reveal */
+    .revealed .horizon-item {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .horizon-diamond {
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      margin-top: 0.1rem;
+      text-shadow: 0 0 10px rgba(186, 71, 114, 0.2);
+      animation: pulsate 2s infinite ease-in-out;
+    }
+
+    @keyframes pulsate {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .horizon-quote-box {
+      text-align: center;
+      margin-top: 5rem;
+    }
+
+    .horizon-quote {
+      font-size: 3.5rem;
+      color: var(--gold-light);
+    }
+
+    /* --- SECTION 8: BIRTHDAY & WISH --- */
+    #birthday {
+      background-color: transparent;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8rem 2rem;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .birthday-content {
+      position: relative;
+      z-index: 20;
+      max-width: 800px;
+    }
+
+    .bday-script {
+      font-size: 5.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .bday-name {
+      font-size: 9rem;
+      line-height: 1;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 2rem;
+      text-shadow: 0 5px 20px rgba(46,26,60,0.1);
+      letter-spacing: -0.02em;
+    }
+
+    .bday-text {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--ivory);
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 3.5rem auto;
+    }
+
+    .wish-btn {
+      background-color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(46, 26, 60, 0.2);
+      color: var(--ivory);
+      padding: 1.2rem 2.8rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(46, 26, 60, 0.05);
+      transition: var(--transition-smooth);
+    }
+
+    .wish-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .wish-btn:hover::before {
+      left: 100%;
+    }
+
+    .wish-btn:hover {
+      background-color: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--white);
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(186, 71, 114, 0.2);
+    }
+
+    .wish-btn:active {
+      transform: translateY(-1px);
+    }
+
+    /* Birthday audio status indicator */
+    .music-bar-container {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-hint {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* Floating rose petals animation container */
+    .petals-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .petal {
+      position: absolute;
+      background-color: #F9B2D7;
+      border-radius: 150px 0 150px 150px;
+      opacity: 0.3;
+      transform-origin: center;
+      animation: floatPetal 15s linear infinite;
+    }
+
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(110vh) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) translateX(100px);
+        opacity: 0;
+      }
+    }
+
+    /* --- SECTION 9: FOOTER --- */
+    footer {
+      background-color: transparent;
+      padding: 6rem 2rem 2.5rem 2rem;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      border-top: 1px solid rgba(46, 26, 60, 0.1);
+    }
+
+    /* Monogram Wax Seal logo */
+    .footer-seal {
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 35% 35%, var(--crimson) 0%, var(--deep-red) 85%);
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(46,26,60,0.1), inset 0 -3px 6px rgba(0,0,0,0.1), inset 0 3px 6px rgba(255,255,255,0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(46, 26, 60, 0.25);
+      position: relative;
+    }
+
+    .footer-seal-m {
+      font-family: var(--font-display);
+      color: var(--ivory);
+      font-weight: 700;
+      font-size: 2.2rem;
+      text-shadow: 0 -1px 1px rgba(0,0,0,0.1), 0 1px 1px rgba(255,255,255,0.3);
+    }
+
+    .footer-title {
+      font-size: 1.5rem;
+      letter-spacing: 0.15em;
+      color: var(--ivory);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-subtitle {
+      color: var(--gray-light);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .footer-tagline {
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 3rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .social-btn {
+      width: 45px;
+      height: 45px;
+      border: 1px solid rgba(46, 26, 60, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory);
+      background: none;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.5;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold-light);
+      color: var(--white);
+      background-color: var(--gold-light);
+      box-shadow: 0 4px 15px rgba(186, 71, 114, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--gray-light);
+      text-transform: uppercase;
+    }
+
+    /* Red brushstroke footer bottom edge */
+    .footer-brushstroke {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--deep-red), var(--crimson));
+      box-shadow: 0 -2px 10px rgba(249, 178, 215, 0.3);
+    }
+
+    /* --- SECRET EASTER EGG: MIMI ROSE BLOOM --- */
+    #easter-egg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(252, 249, 242, 0.98);
+      z-index: 1000000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .rose-bloom-container {
+      width: 250px;
+      height: 250px;
+      margin-bottom: 2rem;
+    }
+
+    .egg-rose-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Rose bloom stroke animation */
+    .egg-rose-path {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 4s forwards ease-in-out;
+    }
+
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .egg-text {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: eggTextFade 1.5s forwards ease-in-out 3s;
+      max-width: 600px;
+    }
+
+    @keyframes eggTextFade {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .egg-title {
+      font-size: 3rem;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .egg-desc {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: var(--ivory);
+    }
+
+    .egg-close {
+      margin-top: 3rem;
+      background: none;
+      border: 1px solid rgba(46, 26, 60, 0.25);
+      color: var(--ivory);
+      padding: 0.6rem 1.5rem;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      transition: var(--transition-fast);
+    }
+
+    .egg-close:hover {
+      border-color: var(--gold-light);
+      color: var(--white);
+      background-color: var(--gold-light);
+    }
+
+    /* --- RESPONSIVENESS --- */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 5.5rem;
+      }
+      .bday-name {
+        font-size: 7rem;
+      }
+      .about-headline {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      * {
+        cursor: auto !important; /* Enable normal cursor on tablet/mobile */
+      }
+      #cursor-dot, #cursor-ring {
+        display: none;
+      }
+      header {
+        padding: 1rem 1.5rem;
+      }
+      nav {
+        display: none;
+      }
+      .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 101;
+      }
+      header nav.mobile-open {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        gap: 2.5rem;
+        z-index: 99;
+        animation: mobileNavFadeIn 0.3s ease-out forwards;
+      }
+      header nav.mobile-open a {
+        font-size: 1.4rem;
+        letter-spacing: 0.25em;
+        font-weight: 500;
+      }
+      @keyframes mobileNavFadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      section {
+        padding: 5rem 1.5rem 3rem 1.5rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .about-visual {
+        order: -1; /* Image/Quote on top for mobile about */
+      }
+      .milestone-spine {
+        left: 2rem;
+      }
+      .milestone-node {
+        left: 2rem;
+      }
+      .milestone-card {
+        width: calc(100% - 4rem);
+        margin-left: 4rem;
+      }
+      .milestone-item {
+        margin-bottom: 2.5rem;
+      }
+      .milestone-item:nth-child(even) {
+        flex-direction: row;
+      }
+      .gallery-item {
+        grid-column: span 6 !important;
+        aspect-ratio: 1 !important;
+      }
+      .hero-title {
+        font-size: 4rem;
+      }
+      .hero-sub {
+        font-size: 1.6rem;
+      }
+      .bday-name {
+        font-size: 4rem;
+      }
+      .bday-script {
+        font-size: 3.5rem;
+      }
+      .horizon-item {
+        font-size: 1.5rem;
+      }
+      .horizon-quote {
+        font-size: 2.2rem;
+      }
+      .message-card {
+        min-height: auto;
+      }
+      .messages-grid .message-card:nth-child(even) {
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-item {
+        grid-column: span 12 !important;
+      }
+      .hero-title {
+        font-size: 3.2rem;
+      }
+      .about-headline {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Dual Cursor Elements -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Fullscreen Loading Screen -->
+  <div id="loading-screen">
+    <div id="loading-content">
+      <h2 class="loading-name cursive">Mimi</h2>
+      <svg class="loading-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3" fill="rgba(255, 229, 150, 0.9)"/>
+        <path d="M12,8 C11,4 13,4 12,8 Z M12,16 C11,20 13,20 12,16 Z M8,12 C4,11 4,13 8,12 Z M16,12 C20,11 20,13 16,12 Z M9.2,9.2 C6.2,6.2 7.7,4.7 9.2,9.2 Z M14.8,14.8 C17.8,17.8 16.3,19.3 14.8,14.8 Z M9.2,14.8 C6.2,17.8 4.7,16.3 9.2,14.8 Z M14.8,9.2 C17.8,6.2 19.3,7.7 14.8,9.2 Z" />
+      </svg>
+    </div>
+  </div>
+  <div id="curtain"></div>
+  <!-- Minimal Header Navigation -->
+  <header id="header">
+    <a href="#hero" class="logo">M</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#favourites">Loves</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#messages">Letters</a>
+      <a href="#horizon">Facts</a>
+      <a href="#birthday">Wish</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Toggle Menu">
+      <!-- Minimalist Icon -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+  </header>
+ 
+  <!-- Main Canvas for Floating Particles -->
+  <canvas id="particle-canvas"></canvas>
+ 
+  <!-- SECTION 1: HERO -->
+  <section id="hero">
+    <div class="hero-content reveal-element">
+      <div class="portrait-container">
+        <div class="portrait-frame"></div>
+        <img src="assets/hero_portrait.jpg" alt="Mimi" class="portrait-img">
+      </div>
+      <span class="hero-est">Est. 2002</span>
+      <h1 class="hero-title">Jael.</h1>
+      <span class="hero-sub cursive">"but you can call her Mimi"</span>
+    </div>
+ 
+    <a href="#about" class="scroll-indicator">
+      <span class="scroll-text">enter her world</span>
+      <div class="scroll-arrow"></div>
+    </a>
+  </section>
+ 
+  <!-- SECTION 2: ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text reveal-element stagger-1">
+        <!-- Parallax Elements -->
+        <div class="parallax-flower flower-left" data-speed="-0.15" style="top: 15%;">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold-light)" stroke-width="0.75" style="width:100%; height:100%;">
+            <circle cx="50" cy="50" r="8" fill="var(--white)" stroke="var(--gold-light)"/>
+            <path d="M50,15 C47,30 53,30 50,15 Z M50,85 C47,70 53,70 50,85 Z M15,50 C30,47 30,53 15,50 Z M85,50 C70,47 70,53 85,50 Z M25,25 C37,35 41,31 25,25 Z M75,75 C63,65 59,69 75,75 Z M25,75 C37,65 41,69 25,75 Z M75,25 C63,35 59,31 75,25 Z" />
+          </svg>
+        </div>
+        <div class="parallax-flower flower-right" data-speed="0.2" style="top: 50%;">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold-light)" stroke-width="0.5" style="width:100%; height:100%;">
+            <circle cx="50" cy="50" r="2" fill="var(--gold-light)"/>
+            <line x1="50" y1="50" x2="50" y2="15"/><line x1="50" y1="50" x2="75" y2="25"/><line x1="50" y1="50" x2="85" y2="50"/><line x1="50" y1="50" x2="75" y2="75"/><line x1="50" y1="50" x2="50" y2="85"/><line x1="50" y1="50" x2="25" y2="75"/><line x1="50" y1="50" x2="15" y2="50"/><line x1="50" y1="50" x2="25" y2="25"/>
+            <path d="M50,15 L48,12 M50,15 L52,12 M75,25 L77,22 M75,25 L76,27 M85,50 L88,48 M85,50 L88,52 M75,75 L77,77 M75,75 L74,77 M50,85 L48,88 M50,85 L52,88 M25,75 L23,77 M25,75 L24,77 M15,50 L12,48 M15,50 L12,52 M25,25 L23,22 M25,25 L24,27" />
+          </svg>
+        </div>
+    <span class="section-label">Who She Is</span>
+        <h2 class="about-headline">She contains multitudes.</h2>
+        <p class="about-p">
+          Femi gives a thoughtful and detailed breakdown of the name “Jael” and just how beautifully she embodies it in this <a href="https://drive.google.com/drive/folders/1tucKSRlOUSDRUJVF5VtFKllnqX__u8DQ?usp=drive_link" target="_blank" style="color: var(--gold-light); text-decoration: underline; font-weight: 500;">write up</a>.
+        </p>
+        
+        <div class="pills-container">
+          <span class="pill">Medical Mind</span>
+          <span class="pill">Book Lover</span>
+          <span class="pill">Fashion Enthusiast</span>
+          <span class="pill">Yam Advocate</span>
+          <span class="pill">Girl's Girl</span>
+        </div>
+      </div>
+      
+      <div class="about-visual reveal-element stagger-3">
+        <div class="art-deco-frame">
+          <div class="art-deco-corners"></div>
+          <div class="art-deco-bottom-right"></div>
+          <div class="frame-content">
+            <img src="assets/about_concept.jpg" alt="Dr. Jael Mimi" class="frame-image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MILESTONES -->
+  <section id="milestones">
+    <div class="reveal-element stagger-1">
+      <!-- Parallax Elements -->
+    <div class="parallax-flower flower-left" data-speed="0.1" style="top: 30%;">
+      <svg viewBox="0 0 100 100" fill="none" stroke="var(--crimson)" stroke-width="0.5" style="width:100%; height:100%;">
+        <circle cx="50" cy="50" r="2" fill="var(--crimson)"/>
+        <line x1="50" y1="50" x2="50" y2="15"/><line x1="50" y1="50" x2="75" y2="25"/><line x1="50" y1="50" x2="85" y2="50"/><line x1="50" y1="50" x2="75" y2="75"/><line x1="50" y1="50" x2="50" y2="85"/><line x1="50" y1="50" x2="25" y2="75"/><line x1="50" y1="50" x2="15" y2="50"/><line x1="50" y1="50" x2="25" y2="25"/>
+        <path d="M50,15 L48,12 M50,15 L52,12 M75,25 L77,22 M75,25 L76,27 M85,50 L88,48 M85,50 L88,52 M75,75 L77,77 M75,75 L74,77 M50,85 L48,88 M50,85 L52,88 M25,75 L23,77 M25,75 L24,77 M15,50 L12,48 M15,50 L12,52 M25,25 L23,22 M25,25 L24,27" />
+      </svg>
+    </div>
+    <span class="section-label">Milestones</span>
+      <h2 class="about-headline" style="margin-bottom: 1rem;">Crowning Glories</h2>
+      <p style="color: var(--gray-light); max-width: 600px;">A chronicle of steps taken, mountains climbed, and the grace carried along the journey.</p>
+    </div>
+ 
+    <div class="milestone-container">
+      <div class="milestone-spine"></div>
+      
+      <!-- Milestone 1 -->
+      <div class="milestone-item reveal-element stagger-2">
+        <div class="milestone-node"></div>
+        <div class="milestone-card">
+          <div class="milestone-year">2002</div>
+          <h3 class="milestone-title">
+            <!-- Sparkles SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            Unto Us A Child is Born
+          </h3>
+          <p class="milestone-desc">on the 24th of May, 2002, the world was blessed with the gift of the most amazing person in the world. It's one of the things that makes today special is the fact that this is the only time her birthday will match with the day she was born (24 on the 24th).</p>
+        </div>
+      </div>
+ 
+      <!-- Milestone 2 -->
+      <div class="milestone-item reveal-element stagger-3">
+        <div class="milestone-node"></div>
+        <div class="milestone-card">
+          <div class="milestone-year">2018</div>
+          <h3 class="milestone-title">
+            <!-- Stethoscope SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12A10 10 0 1 1 12 2v10Z"/></svg>
+            Entered Medical School at Unilorin
+          </h3>
+          <p class="milestone-desc">Medicine felt less like a choice and more like a natural fit for  who Jael is and how she wants to serve.. She came with the energy to enjoy her stay and learn all she needs to learn to do well in medical school.</p>
+        </div>
+      </div>
+  
+      <!-- Milestone 3 -->
+      <div class="milestone-item reveal-element stagger-4">
+        <div class="milestone-node"></div>
+        <div class="milestone-card">
+          <div class="milestone-year">2024</div>
+          <h3 class="milestone-title">
+            <!-- Heart SVG or Warning/Mind SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            The Weight of the Calling
+          </h3>
+          <p class="milestone-desc">She’d probably name 2020 the “Most Confusing Academic Year” thanks to the stress and uncertainty of navigating 200 Level. Fast forward to 400 Level in 2024, and the demands only multiplied. Workload? Brutal. Stress? Character-building. Sleep? Completely missing in action ( peak of baggy eyes 😂😂). But with God’s help and a robust support system, she kept showing up anyway.</p>
+        </div>
+      </div>
+  
+      <!-- Milestone 4 -->
+      <div class="milestone-item reveal-element stagger-5">
+        <div class="milestone-node"></div>
+        <div class="milestone-card">
+          <div class="milestone-year">2026</div>
+          <h3 class="milestone-title">
+            <!-- Crown SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4 5 12h14l3-8-7 4-3-4-3 4Z"/></svg>
+            Final Year of Medicine
+          </h3>
+          <p class="milestone-desc">On the cusp of becoming Dr. Miracle Jael Ganatsado (MB;BS, Ilorin), this moment honors years of relentless study, sleepless nights at UITH, and a mind that simply refused to quit. The white coat was always hers to wear.</p>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+
+  <!-- SECTION 4: FAVOURITES -->
+  <section id="favourites">
+    <div class="reveal-element stagger-1">
+      <!-- Parallax Elements -->
+    <div class="parallax-flower flower-right" data-speed="-0.12" style="top: 25%;">
+      <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="0.75" style="width:100%; height:100%;">
+        <circle cx="50" cy="50" r="8" fill="var(--gold-light)" stroke="var(--gold)"/>
+        <path d="M50,15 C47,30 53,30 50,15 Z M50,85 C47,70 53,70 50,85 Z M15,50 C30,47 30,53 15,50 Z M85,50 C70,47 70,53 85,50 Z M25,25 C37,35 41,31 25,25 Z M75,75 C63,65 59,69 75,75 Z M25,75 C37,65 41,69 25,75 Z M75,25 C63,35 59,31 75,25 Z" />
+      </svg>
+    </div>
+    <span class="section-label">What She Loves</span>
+      <h2 class="about-headline">The Things That Make Mimi, Mimi</h2>
+    </div>
+
+    <div class="fav-grid">
+      <!-- Music & K-dramas -->
+      <div class="fav-card reveal-element stagger-2">
+        <!-- Music Icon -->
+        <svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span class="fav-category">Vibes</span>
+        <h3 class="fav-title">Good Books, Good Music & K-dramas</h3>
+        <p class="fav-content">A healthy combination of Simi, Johnny Drille and Chike playing in the background with a emotionally wrenching novel in hand is usually enough to keep her happy. Add K-dramas into the equation and suddenly you have unlocked one of her favourite forms of joy.</p>
+      </div>
+
+      <!-- Fashion & Style -->
+      <div class="fav-card reveal-element stagger-3">
+        <!-- Hanger / Dress Icon -->
+        <svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 7.83V19a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7.83L3.62 3.46a2 2 0 0 1 2.83 0L12 9.17l5.55-5.71a2 2 0 1 1 2.83 2Z"/></svg>
+        <span class="fav-category">Aesthetic</span>
+        <h3 class="fav-title">Fashion & Style</h3>
+        <p class="fav-content">In another universe, Jael is probably running her own fashion brand. It is genuinely rare to catch her without something floral in the outfit rotation (honestly at this point, flowers are part of the personality😂). She is also a big fan of beautiful jewelry (rings, earrings, necklaces). Since money and time to fully pursue this sidequest is still being considered, Pinterest is the unofficial headquarters for her fashion dreams.</p>
+      </div>
+
+      <!-- Places & Dreams -->
+      <div class="fav-card reveal-element stagger-4">
+        <!-- Globe/Compass Icon -->
+        <svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
+        <span class="fav-category">Wanderlust</span>
+        <h3 class="fav-title">Places & Dreams</h3>
+        <p class="fav-content">Not exactly a foodie, but somehow she still has a global food bucket list. Pasta in Italy. Croissants in Paris. Sushi in Japan. Tacos in Mexico. Shawarma in Lebanon. Paella in Spain. Poutine in Canada. Kimchi in South Korea. Curry in India. Pho in Vietnam. Fondue in Switzerland. Fish and chips in the United Kingdom. Truly committed to international tasting rights.<br><br>And somewhere in between medical school stress and soft life dreams, she is also planning japa in pursuit of the legendary “Big Mummy Australia” vision (Iykyk!)</p>
+      </div>
+
+      <!-- Faith, Faith and Friendship -->
+      <div class="fav-card reveal-element stagger-5">
+        <!-- Anchor/Heart/Cross Icon -->
+        <svg class="fav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16M5 12h14M12 5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19 12a7 7 0 0 1-14 0"/></svg>
+        <span class="fav-category">Anchor</span>
+        <h3 class="fav-title">Faith, Faith and Friendship</h3>
+        <p class="fav-content">If there are three things that truly define Jael, it is her faith, the people she loves and the way she shows up for them consistently. Through every phase of life, these have remained her anchor. Ask her what shapes her dreams, decisions and future aspirations, and somehow it always comes back to God, purpose and meaningful friendships</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: GALLERY -->
+  <section id="gallery">
+    <div class="reveal-element stagger-1">
+      <span class="section-label">Gallery</span>
+      <h2 class="about-headline">Frames of Her</h2>
+      <p style="color: var(--gray-light); max-width: 600px; margin-bottom: 1.5rem;">Candid moments, poetic landscapes, and captures of a life lived beautifully. (Click to zoom)</p>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Gallery Item 1 -->
+      <div class="gallery-item reveal-element stagger-2" data-img="assets/gallery_corporate.jpg" data-caption="the light knew her name">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_corporate.jpg" alt="Mimi portrait" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">the light knew her name</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 2 (Oriented vertically as requested) -->
+      <div class="gallery-item reveal-element stagger-3" data-img="assets/gallery_fashion.jpg" data-caption="a moment caught in red">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_fashion.jpg" alt="Fashion details" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">a moment caught in red</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 3 (Medium) -->
+      <div class="gallery-item reveal-element stagger-4" data-img="assets/gallery_baby.jpg" data-caption="where the childlike wonder began">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_baby.jpg" alt="Mimi carrying a calabash" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">where the childlike wonder began</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 4 (Wide highlight) -->
+      <div class="gallery-item col-8 reveal-element stagger-5" data-img="assets/gallery_girlies.jpg" data-caption="future doctors of Unilorin">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_girlies.jpg" alt="Mimi and medical friends" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">future doctors of Unilorin</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 6 -->
+      <div class="gallery-item reveal-element stagger-2" data-img="assets/gallery_books.jpg" data-caption="heart-wrenching stories on her desk">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_books.jpg" alt="A Thousand Splendid Suns book" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">heart-wrenching stories on her desk</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 5 (Wide highlight) -->
+      <div class="gallery-item col-8 reveal-element stagger-1" data-img="assets/gallery_friends.jpg" data-caption="candid laughter & core memories">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_friends.jpg" alt="Mimi and friends" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">candid laughter & core memories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 7 -->
+      <div class="gallery-item reveal-element stagger-3" data-img="assets/gallery_luxury.jpg" data-caption="scrunchies & hair claws">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_luxury.jpg" alt="scrunchies and hair claws" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">scrunchies & hair claws</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 8 (Medium) -->
+      <div class="gallery-item col-6 reveal-element stagger-4" data-img="assets/gallery_snack.jpg" data-caption="her new found love 🍪">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_snack.jpg" alt="Soda Cracker snack" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">her new found love 🍪</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Item 9 (Medium) -->
+      <div class="gallery-item col-6 reveal-element stagger-5" data-img="assets/gallery_snapchat.jpg" data-caption="a library of beautiful pain 😭">
+        <div class="gallery-frame-inner">
+          <img src="assets/gallery_snapchat.jpg" alt="favorite books snapchat text" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="gallery-caption cursive">a library of beautiful pain 😭</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox">
+    <button class="lightbox-close" aria-label="Close modal">&times;</button>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img">
+      <div class="lightbox-caption cursive"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: MESSAGES -->
+  <section id="messages">
+    <div class="reveal-element stagger-1">
+      <!-- Parallax Elements -->
+    <div class="parallax-flower flower-left" data-speed="0.22" style="top: 15%;">
+      <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="0.75" style="width:100%; height:100%;">
+        <circle cx="50" cy="50" r="8" fill="var(--gold-light)" stroke="var(--gold)"/>
+        <path d="M50,15 C47,30 53,30 50,15 Z M50,85 C47,70 53,70 50,85 Z M15,50 C30,47 30,53 15,50 Z M85,50 C70,47 70,53 85,50 Z M25,25 C37,35 41,31 25,25 Z M75,75 C63,65 59,69 75,75 Z M25,75 C37,65 41,69 25,75 Z M75,25 C63,35 59,31 75,25 Z" />
+      </svg>
+    </div>
+    <span class="section-label">From Those Who Love Her</span>
+      <h2 class="about-headline">Words Left at Her Altar</h2>
+    </div>
+
+    <div class="messages-grid">
+      <!-- Letter 1 -->
+      <div class="message-card reveal-element stagger-2">
+        <span class="message-quote">“</span>
+        <p class="message-body">
+          I really really really love you. You're easily one of the smartest people I know<br>
+          Thank you for being an anchor and a friend , Thank you for always cooking and "always cooking".
+        </p>
+        <div class="wax-seal">
+          <span class="wax-seal-m">M</span>
+        </div>
+        <span class="message-author">— Malomo Victor</span>
+      </div>
+
+      <!-- Letter 2 -->
+      <div class="message-card reveal-element stagger-3">
+        <span class="message-quote">“</span>
+        <p class="message-body">
+          I love you so much and I'm really grateful to have you in my life. You've always been there to laugh with and to rant with. You're a really wonderful friend. I pray that God bless you richly.
+        </p>
+        <div class="wax-seal">
+          <span class="wax-seal-m">M</span>
+        </div>
+        <span class="message-author">— Temi Olarinoye</span>
+      </div>
+
+      <!-- Letter 3 -->
+      <div class="message-card reveal-element stagger-4">
+        <span class="message-quote">“</span>
+        <p class="message-body">
+          Happy Birthday, Miracle! We pray for God's blessings and ease for you the . Don't finish all the goodies and cake you get today, we are coming to eat it with you (lol!)
+        </p>
+        <div class="wax-seal">
+          <span class="wax-seal-m">M</span>
+        </div>
+        <span class="message-author">— The Faridahs (Amin and Adeshina)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: FUN FACTS -->
+  <section id="horizon">
+    <div class="horizon-top reveal-element stagger-1">
+      <span class="section-label">Facts</span>
+      <h2 class="about-headline" style="line-height: 1.25;">Fun Facts About Mimi <br><span style="font-size: 1.8rem; font-weight: normal; opacity: 0.85;">(That You Probably Already Know)</span></h2>
+    </div>
+
+    <ul class="horizon-list">
+      <li class="horizon-item reveal-element stagger-2">
+        <span class="horizon-diamond">❀</span>
+        <span>Her favourite food is yam and egg. Fried yam, boiled yam (just bring yam and negotiations can begin😂😂)</span>
+      </li>
+      <li class="horizon-item reveal-element stagger-3">
+        <span class="horizon-diamond">❀</span>
+        <span>She was once a student at the University of Maiduguri.</span>
+      </li>
+      <li class="horizon-item reveal-element stagger-4">
+        <span class="horizon-diamond">❀</span>
+        <span>She dislikes Surgery as a future specialty with impressive consistency and passion.</span>
+      </li>
+      <li class="horizon-item reveal-element stagger-5">
+        <span class="horizon-diamond">❀</span>
+        <span>The only thing she dislikes more than Surgery is heat (avoid getting her cranky when there is heat).</span>
+      </li>
+      <li class="horizon-item reveal-element stagger-1">
+        <span class="horizon-diamond">❀</span>
+        <span>She loves children a lot.</span>
+      </li>
+      <li class="horizon-item reveal-element stagger-2">
+        <span class="horizon-diamond">❀</span>
+        <span>She has a streak of over 1,000 days on YouVersion Bible App.</span>
+      </li>
+    </ul>
+
+    <div class="horizon-quote-box reveal-element stagger-2">
+      <div class="gold-divider"></div>
+      <span class="horizon-quote cursive">"She is not a destination. She is the whole journey."</span>
+    </div>
+  </section>
+
+  <!-- SECTION 8: BIRTHDAY MESSAGE -->
+  <section id="birthday">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="petals-container"></div>
+    <div class="birthday-content reveal-element stagger-1">
+      <span class="bday-script cursive">Happy Birthday,</span>
+      <h2 class="bday-name">Mimi.</h2>
+      <p class="bday-text">
+        Every year you exist is a gift the world didn't know it was asking for. Here's to you — in all your full, dazzling, medical, fashionable, and unstoppable glory.
+      </p>
+      
+      <button class="wish-btn" id="make-wish-btn">🎂 Make a Wish</button>
+    </div>
+  </section>
+
+  <!-- SECTION 9: FOOTER -->
+  <footer>
+    <div class="footer-seal">
+      <span class="footer-seal-m">M</span>
+    </div>
+    <h3 class="footer-title">Jael · Miracle</h3>
+    <span class="footer-subtitle">Est. 2002</span>
+    <p class="footer-tagline cursive">"A world built entirely of her."</p>
+    
+    <div class="footer-socials">
+      <a href="https://www.instagram.com/mx_jael/" target="_blank" class="social-btn" aria-label="Instagram">
+        <!-- Instagram SVG Icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/jael-ganatsado-60682822b" target="_blank" class="social-btn" aria-label="LinkedIn">
+        <!-- LinkedIn SVG Icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+      </a>
+      <a href="mailto:ganamiracle90@gmail.com" class="social-btn" aria-label="Email">
+        <!-- Mail SVG Icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      </a>
+    </div>
+    
+    <p class="copyright">&copy; 2026 Mimi Universe</p>
+    <div class="footer-brushstroke"></div>
+  </footer>
+
+  <!-- SECRET EASTER EGG OVERLAY -->
+  <div id="easter-egg-overlay">
+    <div class="rose-bloom-container">
+      <!-- Animated Line Drawing Daisy & Dandelion SVG -->
+      <svg class="egg-rose-svg" viewBox="0 0 120 120" fill="none" stroke="var(--deep-red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width: 100%; height: 100%;">
+        <!-- Stem & Leaves -->
+        <path class="egg-rose-path" d="M60,95 C60,80 58,65 58,50" stroke="var(--gold)" />
+        <path class="egg-rose-path" d="M58,75 C45,72 40,65 58,68" stroke="var(--gold)" />
+        <!-- Center Disk -->
+        <circle class="egg-rose-path" cx="60" cy="50" r="8" fill="var(--gold-light)" stroke="var(--gold)" />
+        <!-- Daisy Petals radiating out -->
+        <path class="egg-rose-path" d="M60,42 C56,25 64,25 60,42 Z" fill="rgba(255,255,255,0.15)" />
+        <path class="egg-rose-path" d="M60,58 C56,75 64,75 60,58 Z" fill="rgba(255,255,255,0.15)" />
+        <path class="egg-rose-path" d="M52,50 C35,46 35,54 52,50 Z" fill="rgba(255,255,255,0.15)" />
+        <path class="egg-rose-path" d="M68,50 C85,46 85,54 68,50 Z" fill="rgba(255,255,255,0.15)" />
+        <path class="egg-rose-path" d="M54,44 C42,32 50,26 54,44 Z" />
+        <path class="egg-rose-path" d="M66,56 C78,68 70,74 66,56 Z" />
+        <path class="egg-rose-path" d="M54,56 C42,68 50,74 54,56 Z" />
+        <path class="egg-rose-path" d="M66,44 C78,32 70,26 66,44 Z" />
+        <!-- Blowing Dandelion Fluff seeds drifting away -->
+        <g opacity="0.8">
+          <path class="egg-rose-path" d="M80,30 C90,20 100,18 105,10" stroke="var(--crimson)" stroke-width="1" />
+          <path class="egg-rose-path" d="M104,11 L101,8 M104,11 L107,10 M105,10 L107,7" stroke="var(--crimson)" stroke-width="1" />
+          <path class="egg-rose-path" d="M20,40 C15,30 10,25 5,20" stroke="var(--crimson)" stroke-width="1" />
+          <path class="egg-rose-path" d="M4,21 L1,18 M4,21 L7,20 M5,20 L7,17" stroke="var(--crimson)" stroke-width="1" />
+        </g>
+      </svg>
+    </div>
+    <div class="egg-text">
+      <h3 class="egg-title cursive">"A Flower for Mimi"</h3>
+      <p class="egg-desc cursive" style="font-size: 2.2rem; color: var(--gold-light); margin-bottom: 1.5rem; line-height: 1.4;">
+        Hi Jael,<br>
+        You're one of the biggest blessings in my life. Thank you for bringing out the best in me (in photography, writing, video editing, leadership and now coding). I love you so much.
+      </p>
+      <p class="egg-desc" style="font-size: 1rem; color: var(--gray-light); letter-spacing: 0.1em; text-transform: uppercase;">
+        You discovered Mimi's secret daisy garden.
+      </p>
+      <button class="egg-close" id="close-egg-btn">Return to Website</button>
+    </div>
+  </div>
+
+  <!-- --- JAVASCRIPT --- -->
+  <script>
+    // --- 1. SESSION-BASED LOADING SCREEN ---
+    document.addEventListener("DOMContentLoaded", () => {
+      const loadScreen = document.getElementById("loading-screen");
+      const curtain = document.getElementById("curtain");
+
+      // Check if animation has already played in this browser session
+      const hasLoaded = sessionStorage.getItem("mimi_loaded");
+
+      if (hasLoaded === "true") {
+        // Quickly bypass loading screen
+        loadScreen.style.display = "none";
+        curtain.style.display = "none";
+        document.body.classList.add("loaded");
+      } else {
+        // Play full loading sequence
+        setTimeout(() => {
+          document.body.classList.add("wipe-transition");
+          sessionStorage.setItem("mimi_loaded", "true");
+          
+          setTimeout(() => {
+            loadScreen.style.display = "none";
+            curtain.style.display = "none";
+            document.body.classList.add("loaded");
+          }, 1200); // match curtain wipe transition duration
+        }, 2200); // name fade & pulse window
+      }
+    });
+
+    // --- 2. CUSTOM DUAL CURSOR LOGIC ---
+    const cursorDot = document.getElementById("cursor-dot");
+    const cursorRing = document.getElementById("cursor-ring");
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorDot.style.left = `${mouseX}px`;
+      cursorDot.style.top = `${mouseY}px`;
+    });
+
+    // Lerp smoothing animation for the gold ring trailing effect
+    function animateRing() {
+      const speed = 0.15; // interpolation weight
+      ringX += (mouseX - ringX) * speed;
+      ringY += (mouseY - ringY) * speed;
+
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Trigger cursor interactions on hovered elements
+    const hoverElements = document.querySelectorAll("a, button, .pill, .fav-card, .gallery-item, .message-card");
+    hoverElements.forEach(el => {
+      el.addEventListener("mouseenter", () => {
+        document.body.classList.add("cursor-hover");
+      });
+      el.addEventListener("mouseleave", () => {
+        document.body.classList.add("cursor-hover");
+        document.body.classList.remove("cursor-hover");
+      });
+    });
+
+    // --- 3. DYNAMIC HEADER BAR BEHAVIOR & SMOOTH PARALLAX SCROLL ---
+    let lastScroll = 0;
+    const header = document.getElementById("header");
+    let currentScroll = 0;
+    let targetScroll = 0;
+    const parallaxFlowers = document.querySelectorAll(".parallax-flower");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.pageYOffset;
+      targetScroll = scrollY;
+      
+      // Header show/hide
+      if (scrollY <= 100) {
+        header.classList.remove("nav-hidden");
+      } else if (scrollY > lastScroll && !header.classList.contains("nav-hidden")) {
+        header.classList.add("nav-hidden");
+      } else if (scrollY < lastScroll && header.classList.contains("nav-hidden")) {
+        header.classList.remove("nav-hidden");
+      }
+      lastScroll = scrollY;
+    });
+
+    function updateParallax() {
+      // Lerp transition for ultra smooth scrolling parallax
+      currentScroll += (targetScroll - currentScroll) * 0.1;
+      
+      parallaxFlowers.forEach(el => {
+        const speed = parseFloat(el.getAttribute("data-speed")) || 0.1;
+        const offset = currentScroll * speed;
+        el.style.transform = `translate3d(0, ${offset}px, 0)`;
+      });
+      
+      requestAnimationFrame(updateParallax);
+    }
+    updateParallax();
+
+    // --- 4. FLOATING PASTEL PARTICLES CANVAS (DAISIES & DANDELIONS) ---
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    const maxParticles = 65;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    class Particle {
+      constructor(x, y, isPuff = false) {
+        this.isPuff = isPuff;
+        this.reset(x, y);
+      }
+
+      reset(x, y) {
+        this.x = x !== undefined ? x : Math.random() * canvas.width;
+        this.y = y !== undefined ? y : canvas.height + Math.random() * 50;
+        this.size = Math.random() * 8 + 4; // larger size for flowers/petals
+        this.speedY = this.isPuff ? (Math.random() * 2.5 + 1.2) : (Math.random() * 0.5 + 0.25);
+        this.speedX = this.isPuff ? ((Math.random() - 0.5) * 3) : ((Math.random() - 0.5) * 0.4);
+        this.alpha = Math.random() * 0.4 + 0.3;
+        this.opacitySpeed = Math.random() * 0.005 + 0.002;
+        this.fadeState = "in";
+        this.type = Math.random() > 0.5 ? "petal" : "seed"; // daisy petal or dandelion seed
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotationSpeed = (Math.random() - 0.5) * 0.015;
+      }
+
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        this.rotation += this.rotationSpeed;
+
+        if (this.isPuff) {
+          // Puff particles fade out quickly as they drift
+          this.alpha -= 0.008;
+          if (this.alpha <= 0) {
+            this.alpha = 0;
+            return false; // mark for deletion
+          }
+        } else {
+          // Organic glimmer for regular drifting particles
+          if (this.fadeState === "in") {
+            this.alpha += this.opacitySpeed;
+            if (this.alpha >= 0.7) this.fadeState = "out";
+          } else {
+            this.alpha -= this.opacitySpeed;
+            if (this.alpha <= 0.1) this.fadeState = "in";
+          }
+
+          // Reset if drifts off-screen
+          if (this.y < -30 || this.x < -30 || this.x > canvas.width + 30) {
+            this.reset();
+          }
+        }
+        return true;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.globalAlpha = this.alpha;
+
+        if (this.type === "petal") {
+          // Draw a stylized daisy petal (white elongated oval with soft outline)
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size / 2.5, this.size, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+          ctx.fill();
+          ctx.lineWidth = 0.5;
+          ctx.strokeStyle = "rgba(186, 71, 114, 0.25)";
+          ctx.stroke();
+          
+          // Tiny yellow base core
+          ctx.beginPath();
+          ctx.arc(0, this.size * 0.7, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 229, 150, 0.9)";
+          ctx.fill();
+        } else {
+          // Draw a stylized dandelion seed (thin stem + fluff umbrella)
+          ctx.beginPath();
+          // stem
+          ctx.moveTo(0, this.size);
+          ctx.lineTo(0, 0);
+          ctx.lineWidth = 0.8;
+          ctx.strokeStyle = "rgba(46, 26, 60, 0.4)";
+          ctx.stroke();
+
+          // fluffy parachute bristles
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-this.size/2, -this.size/3);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-this.size/4, -this.size/2);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -this.size/1.8);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(this.size/4, -this.size/2);
+          ctx.moveTo(0, 0);
+          ctx.lineTo(this.size/2, -this.size/3);
+          ctx.lineWidth = 0.5;
+          ctx.strokeStyle = "rgba(46, 26, 60, 0.35)";
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    // Mouse click event to spawn dandelion puff
+    document.addEventListener("click", (e) => {
+      // Don't spawn if clicking interactive elements (buttons, links)
+      if (e.target.closest("a, button, .pill, .fav-card, .gallery-item")) return;
+      
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle(e.clientX, e.clientY, true));
+      }
+    });
+
+    // Initialize particles
+    for (let i = 0; i < maxParticles; i++) {
+      particles.push(new Particle());
+      // distribute them randomly in Y so they don't spawn in a straight line
+      particles[i].y = Math.random() * canvas.height;
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => {
+        const keep = p.update();
+        if (keep) p.draw();
+        return keep;
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // --- 5. INTERSECTION OBSERVER FOR REVEALS ---
+    const revealOptions = {
+      root: null,
+      threshold: 0.15,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+          // optional: unobserve if we only want reveal to trigger once
+          // observer.unobserve(entry.target);
+        } else {
+          // Removes so they can fade out dynamically when scrolled away
+          entry.target.classList.remove("revealed");
+        }
+      });
+    }, revealOptions);
+
+    document.querySelectorAll(".reveal-element").forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // --- 6. LIGHTBOX MODAL LOGIC ---
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector(".lightbox-img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+    const lightboxClose = lightbox.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".gallery-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const imgSrc = item.getAttribute("data-img");
+        const captionText = item.getAttribute("data-caption");
+
+        lightboxImg.src = imgSrc;
+        lightboxCaption.textContent = captionText;
+        lightbox.style.display = "flex";
+        document.body.style.overflow = "hidden"; // disable scroll
+      });
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+      document.body.style.overflow = ""; // enable scroll
+    }
+
+    // --- 7. MAKE A WISH: CONFETTI & SOUND SYNTH ---
+    const wishBtn = document.getElementById("make-wish-btn");
+    
+    // Web Audio API Synthesized Chime sound
+    function playChimeSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        
+        const audioCtx = new AudioContext();
+        
+        // Pentatonic magical arpeggio notes (frequencies in Hz)
+        // C5 (523.25), E5 (659.25), G5 (783.99), A5 (880.00), C6 (1046.50)
+        const notes = [523.25, 659.25, 783.99, 880.00, 1046.50];
+        
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12);
+          
+          // Envelope: fast attack, slow ring decay
+          gain.gain.setValueAtTime(0, audioCtx.currentTime + idx * 0.12);
+          gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + idx * 0.12 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + idx * 0.12 + 1.5);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(audioCtx.currentTime + idx * 0.12);
+          osc.stop(audioCtx.currentTime + idx * 0.12 + 1.6);
+        });
+      } catch (err) {
+        console.warn("Audio Context blocked or not supported:", err);
+      }
+    }
+
+    wishBtn.addEventListener("click", () => {
+      // 1. Play magical audio chime
+      playChimeSound();
+
+      // 2. Trigger Canvas Confetti
+      // Standard burst
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ["#F9B2D7", "#CFECF3", "#DAF9DE", "#F6FFDC", "#FFFFFF"]
+      });
+
+      // Side fireworks burst
+      const duration = 2.5 * 1000;
+      const animationEnd = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100000 };
+
+      function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      const interval = setInterval(function() {
+        const timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+          return clearInterval(interval);
+        }
+
+        const particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+      }, 250);
+      
+      // Visual button reaction
+      wishBtn.textContent = "✨ Wish Sent! ✨";
+      wishBtn.style.backgroundColor = "var(--white)";
+      wishBtn.style.color = "var(--ivory)";
+      wishBtn.style.borderColor = "var(--gold-light)";
+      
+      setTimeout(() => {
+        wishBtn.textContent = "🎂 Make another wish";
+        wishBtn.style.backgroundColor = "";
+        wishBtn.style.color = "";
+        wishBtn.style.borderColor = "";
+      }, 3500);
+    });
+
+    // --- 8. FLOATING BIRTHDAY ROSE PETALS ---
+    const petalsContainer = document.querySelector(".petals-container");
+    const petalColors = ["#F9B2D7", "#CFECF3", "#DAF9DE", "#2E1A3C"];
+
+    function createPetal() {
+      if (!petalsContainer) return;
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      
+      const size = Math.random() * 18 + 8;
+      const left = Math.random() * 100;
+      const rotate = Math.random() * 360;
+      const delay = Math.random() * 8;
+      const animDuration = Math.random() * 14 + 10;
+      
+      // Spawn either a Daisy Petal or a Dandelion Seed
+      const isDaisy = Math.random() > 0.5;
+      
+      if (isDaisy) {
+        // Daisy petal (delicate white/pale yellow oval)
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 2}px`;
+        petal.style.backgroundColor = "var(--white)";
+        petal.style.borderRadius = "50% 50% 50% 50% / 60% 60% 40% 40%";
+        petal.style.border = "1px solid rgba(186, 71, 114, 0.25)";
+        petal.style.boxShadow = "0 2px 4px rgba(0,0,0,0.08)";
+        petal.style.opacity = "0.75";
+      } else {
+        // Dandelion seed (thin lines with fluffy parachute)
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size * 1.5}px`;
+        petal.innerHTML = `
+          <svg viewBox="0 0 20 30" style="width: 100%; height: 100%;" fill="none" stroke="var(--gold-light)" stroke-width="0.8">
+            <!-- Stem -->
+            <line x1="10" y1="30" x2="10" y2="8"/>
+            <!-- Fluffy parachute umbrella -->
+            <line x1="10" y1="8" x2="3" y2="2"/>
+            <line x1="10" y1="8" x2="6" y2="2"/>
+            <line x1="10" y1="8" x2="10" y2="1"/>
+            <line x1="10" y1="8" x2="14" y2="2"/>
+            <line x1="10" y1="8" x2="17" y2="2"/>
+            <circle cx="10" cy="8" r="0.75" fill="var(--gold-light)"/>
+          </svg>
+        `;
+        petal.style.backgroundColor = "transparent";
+        petal.style.opacity = "0.65";
+      }
+      
+      petal.style.left = `${left}%`;
+      petal.style.transform = `rotate(${rotate}deg)`;
+      petal.style.animationDelay = `${delay}s`;
+      petal.style.animationDuration = `${animDuration}s`;
+      
+      petalsContainer.appendChild(petal);
+      
+      setTimeout(() => {
+        petal.remove();
+      }, (animDuration + delay) * 1000);
+    }
+
+    // Spawn petals periodically
+    setInterval(createPetal, 600);
+    for (let i = 0; i < 15; i++) {
+      createPetal(); // pre-populate some petals
+    }
+
+    // --- 9. KEYBOARD EASTER EGG (M-I-M-I) ---
+    let typedCode = "";
+    const targetCode = "mimi";
+    const overlay = document.getElementById("easter-egg-overlay");
+    const closeEggBtn = document.getElementById("close-egg-btn");
+
+    document.addEventListener("keydown", (e) => {
+      typedCode += e.key.toLowerCase();
+      // Keep only last 4 characters
+      typedCode = typedCode.slice(-targetCode.length);
+
+      if (typedCode === targetCode) {
+        // Trigger easter egg
+        overlay.style.display = "flex";
+        playChimeSound();
+        setTimeout(playChimeSound, 400); // double chime for discovery!
+        
+        // Custom heavy gold confetti shower
+        confetti({
+          particleCount: 200,
+          spread: 120,
+          colors: ["#F9B2D7", "#CFECF3", "#FFFFFF"]
+        });
+        
+        document.body.style.overflow = "hidden"; // lock scroll
+      }
+    });
+
+    closeEggBtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      document.body.style.overflow = ""; // restore scroll
+      typedCode = ""; // clear buffer
+    });
+
+    // --- 10. MOBILE NAVIGATION DRAWER ---
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("header nav");
+    const navLinks = document.querySelectorAll("header nav a");
+
+    menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("mobile-open");
+      // Change hamburger icon to Close 'X' icon
+      if (navMenu.classList.contains("mobile-open")) {
+        menuToggle.innerHTML = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        `;
+      } else {
+        menuToggle.innerHTML = `
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        `;
+      }
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        if (navMenu.classList.contains("mobile-open")) {
+          navMenu.classList.remove("mobile-open");
+          menuToggle.innerHTML = `
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          `;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
